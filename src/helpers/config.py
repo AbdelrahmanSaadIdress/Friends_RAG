@@ -1,35 +1,42 @@
+
 from functools import lru_cache
+from typing import Optional
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
+    model_config = SettingsConfigDict(
+        env_file=".env",
+        env_file_encoding="utf-8",
+        extra="ignore",
+    )
 
+    # ── Application ──
     APP_NAME: str = "video-rag"
     APP_VERSION: str = "0.1"
 
-    # ── paths (absolute, or relative to src/) ──
+    # ── Paths ──
     VIDEOS_DIR: str = "data/videos"
     OUTPUT_DIR: str = "data/episodes_splitted"
-    META_DIR: str = "data/meta"            # character reference images: "<Name>.png"
+    META_DIR: str = "data/meta"
 
-    # ── ingestion ──
-    CHUNK_DURATION: int = 60                 # seconds
-    REENCODE_CHUNKS: bool = False            # False = fast stream copy (cuts on keyframes)
+    # ── Ingestion ──
+    CHUNK_DURATION: int = 60
+    REENCODE_CHUNKS: bool = False
     FFMPEG_BIN: str = "ffmpeg"
     FFPROBE_BIN: str = "ffprobe"
-    SKIP_EXISTING: bool = True               # resume: skip work that is already on disk
-    VIDEO_EXTENSIONS: str = ".mp4"           # comma separated
+    SKIP_EXISTING: bool = True
+    VIDEO_EXTENSIONS: str = ".mp4"
 
-    # ── transcription ──
+    # ── Transcription ──
     TRANSCRIPTION_BACKEND: str = "FASTER_WHISPER"
     WHISPER_MODEL: str = "base"
-    WHISPER_DEVICE: str = "cpu"              # cpu | cuda
-    WHISPER_COMPUTE_TYPE: str = "int8"       # int8 | float16 | ...
+    WHISPER_DEVICE: str = "cpu"
+    WHISPER_COMPUTE_TYPE: str = "int8"
     WHISPER_BEAM_SIZE: int = 5
 
-    # ── vision-language model ──
+    # ── Vision-Language Model ──
     VLM_BACKEND: str = "QWEN_VLLM"
     VLM_MODEL_ID: str = "Qwen/Qwen3-VL-4B-Instruct"
     VLM_DTYPE: str = "half"
@@ -43,20 +50,77 @@ class Settings(BaseSettings):
     VLM_TOP_K: int = 50
     VLM_MAX_TOKENS: int = 1200
     VLM_VIDEO_FPS: float = 1.0
-    VLM_VIDEO_FRAME_SIZE: int = 448          # frames are resized to NxN
+    VLM_VIDEO_FRAME_SIZE: int = 448
 
-    # ── runtime ──
-    VLLM_DISABLE_MULTIPROCESSING: bool = True  # errors surface in the main process
+    # ── Runtime ──
+    VLLM_DISABLE_MULTIPROCESSING: bool = True
     LOG_LEVEL: str = "INFO"
     LOG_FILE: str = "video_processing.log"
 
-    # ── prompt templates ──
+    # ── Prompt Templates ──
     TEMPLATE_LANGUAGE: str = "en"
     TEMPLATE_DEFAULT_LANGUAGE: str = "en"
 
+    # ── LangSmith ──
+    LANGSMITH_API_KEY: Optional[str] = None
+    LANGSMITH_TRACING: bool = True
+    LANGSMITH_ENDPOINT: str = "https://api.smith.langchain.com"
+    LANGSMITH_PROJECT: str = "Friends_RAG"
+
+    # ── LLM / Embedding Backends ──
+    GENERATION_BACKEND: str = "COHERE"
+    EMBEDDING_BACKEND: str = "COHERE"
+
+    # ── Evaluation LLM ──
+    EVAL_LLM_MODEL_ID: str = "command-a-vision-07-2025"
+    EVAL_LLM_API_KEY: Optional[str] = None
+    EVAL_LLM_API_URL: Optional[str] = None
+    EVAL_MAX_QUESTIONS: int = 50
+    EVAL_MIN_CHUNK_CHARS: int = 300
+    EVAL_CONCURRENCY: int = 4
+
+    # ── API Credentials ──
+    OPENAI_API_KEY: Optional[str] = None
+    OPENAI_API_URL: str = "https://openrouter.ai/api/v1"
+    COHERE_API_KEY: Optional[str] = None
+
+    # ── Generation / Embedding Models ──
+    GENERATION_MODEL_ID: str = "command-a-vision-07-2025"
+    EMBEDDING_MODEL_ID: str = "embed-english-light-v3.0"
+    EMBEDDING_MODEL_SIZE: int = 384
+
+    # ── Generation Parameters ──
+    INPUT_DAFAULT_MAX_CHARACTERS: int = 20000
+    GENERATION_DAFAULT_MAX_TOKENS: int = 20000
+    GENERATION_DAFAULT_TEMPERATURE: float = 0.1
+
+    # ── PostgreSQL ──
+    POSTGRES_PASSWORD: str = "PASSWORD"
+    POSTGRES_USER: str = "USR"
+    POSTGRES_DB: str = "minirag"
+    POSTGRES_HOST: str = "localhost"
+    POSTGRES_PORT: int = 5432
+
+    # ── Vector Database ──
+    VECTOR_DB_BACKEND_LITERAL: list[str] = ["QDRANT", "PGVECTOR"]
+    VECTOR_DB_BACKEND: str = "QDRANT"
+    VECTOR_DB_URL: str = "http://localhost:6333"
+    VECTOR_DB_API_KEY: Optional[str] = None
+    VECTOR_DB_PATH: str = "embeddings"
+    VECTOR_DB_DISTANCE_METHOD: str = "cosine"
+
+    VECTOR_DB_INDEX_METHOD_LITERAL: list[str] = ["hnsw", "ivfflat"]
+    VECTOR_DB_INDEX_METHOD: str = "hnsw"
+    VECTOR_DB_PGVEC_INDEX_THRESHOLD: int = 100
+
+    # ── Properties ──
     @property
     def video_extensions(self) -> tuple:
-        return tuple(e.strip().lower() for e in self.VIDEO_EXTENSIONS.split(",") if e.strip())
+        return tuple(
+            e.strip().lower()
+            for e in self.VIDEO_EXTENSIONS.split(",")
+            if e.strip()
+        )
 
 
 @lru_cache
