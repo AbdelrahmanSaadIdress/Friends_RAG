@@ -153,7 +153,6 @@ activemq-data/
 .env
 .envrc
 .venv
-env/
 venv/
 ENV/
 env.bak/
@@ -224,3 +223,4 @@ __marimo__/
 
 data/*
 docs/*
+!docker/env/
