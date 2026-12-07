@@ -70,6 +70,8 @@ class Settings(BaseSettings):
     # ── LLM / Embedding Backends ──
     GENERATION_BACKEND: str = "COHERE"
     EMBEDDING_BACKEND: str = "COHERE"
+    EMBEDDING_BATCH_SIZE: int = 10
+
 
     # ── Evaluation LLM ──
     EVAL_LLM_MODEL_ID: str = "command-a-vision-07-2025"

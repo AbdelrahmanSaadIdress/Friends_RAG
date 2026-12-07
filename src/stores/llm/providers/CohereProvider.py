@@ -14,9 +14,11 @@ class CohereProvider(LangChainProvider):
         self.api_key = api_key
 
     def _build_chat(self, model_id: str, temperature: float, max_tokens: int):
-        return ChatCohere(model=model_id, cohere_api_key=self.api_key,
-                          temperature=temperature,
-                          max_tokens=min(int(max_tokens), COHERE_MAX_OUTPUT_TOKENS))
+        chat = ChatCohere(model=model_id, cohere_api_key=self.api_key,
+                          temperature=temperature)
+        # ChatCohere has no `max_tokens` field (a constructor value is silently
+        # dropped), so the limit must be bound onto each request instead.
+        return chat.bind(max_tokens=min(int(max_tokens), COHERE_MAX_OUTPUT_TOKENS))
 
     def _build_embeddings(self, model_id: str):
         return CohereEmbeddings(model=model_id, cohere_api_key=self.api_key)

@@ -12,8 +12,8 @@ class LLMProviderFactory:
         name = (provider_name or "").upper()
         c = self.config
         common = dict(
-            default_generation_max_output_tokens=c.GENERATION_DEFAULT_MAX_TOKENS,
-            default_generation_temperature=c.GENERATION_DEFAULT_TEMPERATURE,
+            default_generation_max_output_tokens=c.GENERATION_DAFAULT_MAX_TOKENS,
+            default_generation_temperature=c.GENERATION_DAFAULT_TEMPERATURE,
             embedding_batch_size=c.EMBEDDING_BATCH_SIZE,
         )
 
