@@ -7,7 +7,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
-        env_file=".env",
+        env_file="src/.env",
         env_file_encoding="utf-8",
         extra="ignore",
     )
@@ -104,6 +104,7 @@ class Settings(BaseSettings):
     # ── Vector Database ──
     VECTOR_DB_BACKEND_LITERAL: list[str] = ["QDRANT", "PGVECTOR"]
     VECTOR_DB_BACKEND: str = "QDRANT"
+    VECTOR_DB_COLLECTION: str ="video_chunks"
     VECTOR_DB_URL: str = "http://localhost:6333"
     VECTOR_DB_API_KEY: Optional[str] = None
     VECTOR_DB_PATH: str = "embeddings"
@@ -112,6 +113,13 @@ class Settings(BaseSettings):
     VECTOR_DB_INDEX_METHOD_LITERAL: list[str] = ["hnsw", "ivfflat"]
     VECTOR_DB_INDEX_METHOD: str = "hnsw"
     VECTOR_DB_PGVEC_INDEX_THRESHOLD: int = 100
+
+    # ── graph database ──
+    NEO4J_URI: str = "bolt://localhost:7687"
+    NEO4J_USER: str = "neo4j"
+    NEO4J_PASSWORD: str = ""
+    NEO4J_DATABASE: str = "neo4j"
+
 
     # ── Properties ──
     @property

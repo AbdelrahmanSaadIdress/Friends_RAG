@@ -1,1 +1,2 @@
-from .neo4j import Neo4jClient
+from .GraphDBEnums import GraphDBEnums
+from .GraphDBInterface import GraphDBInterface

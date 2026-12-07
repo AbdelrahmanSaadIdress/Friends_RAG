@@ -15,8 +15,8 @@ class CohereProvider(LangChainProvider):
 
     def _build_chat(self, model_id: str, temperature: float, max_tokens: int):
         return ChatCohere(model=model_id, cohere_api_key=self.api_key,
-                        temperature=temperature,
-                        max_tokens=min(int(max_tokens), COHERE_MAX_OUTPUT_TOKENS))
+                          temperature=temperature,
+                          max_tokens=min(int(max_tokens), COHERE_MAX_OUTPUT_TOKENS))
 
     def _build_embeddings(self, model_id: str):
         return CohereEmbeddings(model=model_id, cohere_api_key=self.api_key)

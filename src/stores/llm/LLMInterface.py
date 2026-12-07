@@ -13,13 +13,13 @@ class LLMInterface(ABC):
 
     @abstractmethod
     def generate_text(self, message: str, chat_history: Optional[list] = None,
-                    max_output_tokens: Optional[int] = None,
-                    temperature: Optional[float] = None) -> str: ...
+                      max_output_tokens: Optional[int] = None,
+                      temperature: Optional[float] = None) -> str: ...
 
     @abstractmethod
     async def agenerate_text(self, message: str, chat_history: Optional[list] = None,
-                            max_output_tokens: Optional[int] = None,
-                            temperature: Optional[float] = None) -> str: ...
+                             max_output_tokens: Optional[int] = None,
+                             temperature: Optional[float] = None) -> str: ...
 
     @abstractmethod
     def embed_text(self, text: str, document_type: Optional[str] = None) -> List[float]: ...
@@ -30,7 +30,7 @@ class LLMInterface(ABC):
 
     @abstractmethod
     async def aembed_texts(self, texts: List[str],
-                        document_type: Optional[str] = None) -> List[List[float]]: ...
+                           document_type: Optional[str] = None) -> List[List[float]]: ...
 
     @abstractmethod
     def construct_prompt(self, message: str, role: str) -> dict: ...

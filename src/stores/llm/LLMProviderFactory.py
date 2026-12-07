@@ -39,5 +39,5 @@ class LLMProviderFactory:
     def create_embedding(self):
         provider = self.create(self.config.EMBEDDING_BACKEND)
         provider.set_embedding_model(self.config.EMBEDDING_MODEL_ID,
-                                    self.config.EMBEDDING_MODEL_SIZE)
+                                     self.config.EMBEDDING_MODEL_SIZE)
         return provider
