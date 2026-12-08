@@ -33,10 +33,6 @@ Ask questions about TV episodes and get answers grounded in **scenes, characters
 12. [Observability with LangSmith](#12-observability-with-langsmith)
 13. [Testing](#13-testing)
 14. [Known limitations](#14-known-limitations)
-15. [Roadmap](#15-roadmap)
-16. [Data and legal note](#16-data-and-legal-note)
-17. [Acknowledgements](#17-acknowledgements)
-
 ---
 
 ## 1. Overview
@@ -578,28 +574,3 @@ Optional live tests run only when their environment is set:
 - **The query engine is still being built** (see [section 3](#3-project-status)).
 
 ---
-
-## 15. Roadmap
-
-- [ ] Finish `naive_query` and hybrid `query` with provenance in every answer
-- [ ] Evaluation harness: retrieval recall@k, answer faithfulness, character-identification accuracy, and `naive_query` versus hybrid `query`
-- [ ] Face detection and clustering (for example InsightFace) feeding identities to the VLM
-- [ ] Scene-boundary chunking instead of fixed windows
-- [ ] Structured JSON captions through guided decoding, so characters, locations and objects become filterable metadata
-- [ ] Hybrid lexical plus dense retrieval with a reranker
-- [ ] FastAPI service, Dockerfile and CI running the test suite
-- [ ] Demo UI that plays the video at the cited timestamp
-
----
-
-## 16. Data and legal note
-
-This repository contains **code only**. No video, subtitle or image data is distributed, and the example questions refer to a TV series purely as a demonstration domain. You must supply your own footage and character images and are responsible for having the right to process them. The project is intended for research and educational use; respect the copyright of any material you index.
-
----
-
-## 17. Acknowledgements
-
-The overall approach (a person-grounded VLM captioning step, a knowledge graph built with `LLMGraphTransformer`, and a graph-first hybrid query with vector fallback and graph backfilling) is inspired by the open-source **Multimodal-GraphRAG** project. This repository is an independent implementation with its own provider architecture, resumable pipeline and test suite.
-
-Built by [AbdelrahmanSaadIdress](https://github.com/AbdelrahmanSaadIdress).
