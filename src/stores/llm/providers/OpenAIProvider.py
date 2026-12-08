@@ -15,8 +15,9 @@ class OpenAIProvider(LangChainProvider):
         self.api_url = api_url or None
 
     def _build_chat(self, model_id: str, temperature: float, max_tokens: int):
-        return ChatOpenAI(model=model_id, api_key=self.api_key, base_url=self.api_url,
+        self.client = ChatOpenAI(model=model_id, api_key=self.api_key, base_url=self.api_url,
                           temperature=temperature, max_tokens=max_tokens)
+        return self.client
 
     def _build_embeddings(self, model_id: str):
         return OpenAIEmbeddings(

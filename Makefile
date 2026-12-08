@@ -37,7 +37,7 @@ NEO4J_PASSWORD    ?= changeme-please
         check check-llm check-vectordb check-graphdb \
         test test-unit test-qdrant test-pgvector test-llm test-graphdb test-live \
         qdrant-up qdrant-down pgvector-up pgvector-down neo4j-up neo4j-down services-down \
-        clean
+        clean response index
 
 help: ## Show this help
 	@echo "Usage: make <target> [VAR=value]"
@@ -143,3 +143,9 @@ services-down: qdrant-down pgvector-down neo4j-down ## Stop all local services
 clean: ## Remove caches and logs (never touches your data or outputs)
 	find . -type d \( -name __pycache__ -o -name .pytest_cache \) -not -path "./.venv/*" -prune -exec rm -rf {} +
 	rm -f src/video_processing.log video_processing.log
+
+response:
+	cd src && python -m scripts.generate_response
+
+index: ## Generate knowledge graph from captions and chunks
+	cd src && python -m scripts.indexing
